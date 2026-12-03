@@ -35,7 +35,7 @@ private:
     int min_leaf_size_ = 5;
 
     float gini(const std::vector<Sample>& samples) const;
-    float infoGain(const std::vector<Sample>& left, const std::vector<Sample>& right) const;
+    float infoGain(const std::vector<Sample>& left, const std::vector<Sample>& right, const std::vector<Sample>& parent) const;
     std::pair<std::vector<Sample>, std::vector<Sample>> partition(const std::vector<Sample>& samples, const Question& question) const;
     std::pair<float, Question> findBestSplit(const std::vector<Sample>& samples) const;
     void openLogFile(const std::string& filename);

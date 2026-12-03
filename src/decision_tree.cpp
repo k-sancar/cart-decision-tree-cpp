@@ -58,10 +58,13 @@ float DecisionTree::gini(const std::vector<Sample>& samples) const {
     return impurity;
 }
 
-float DecisionTree::infoGain(const std::vector<Sample>& left, const std::vector<Sample>& right) const 
+float DecisionTree::infoGain(
+    const std::vector<Sample>& left, 
+    const std::vector<Sample>& right,
+    const std::vector<Sample>& parent) const 
 {
     float p = static_cast<float>(left.size()) / (left.size() + right.size());
-    return 1 - p * gini(left) - (1 - p) * gini(right);
+    return gini(parent) - p * gini(left) - (1 - p) * gini(right);
 }
 
 std::pair<std::vector<Sample>, std::vector<Sample>> 
@@ -93,7 +96,7 @@ std::pair<float, Question> DecisionTree::findBestSplit(const std::vector<Sample>
 
         if (true_rows.empty() || false_rows.empty()) continue;
 
-        float gain = infoGain(true_rows, false_rows);
+        float gain = infoGain(true_rows, false_rows, samples);
 
         if (gain > best_gain) {
             best_gain = gain;
