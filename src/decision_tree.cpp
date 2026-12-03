@@ -88,23 +88,16 @@ std::pair<float, Question> DecisionTree::findBestSplit(const std::vector<Sample>
     int feature_count = samples[0].features.size();
 
     for (int col = 0; col < feature_count; ++col) {
-        std::set<int> unique_vals;
-        for (const auto& s : samples) {
-            unique_vals.insert(s.features[col]);
-        }
+        Question q(col);
+        auto [true_rows, false_rows] = partition(samples, q);
 
-        for (int val : unique_vals) {
-            Question q(col);
-            auto [true_rows, false_rows] = partition(samples, q);
+        if (true_rows.empty() || false_rows.empty()) continue;
 
-            if (true_rows.empty() || false_rows.empty()) continue;
+        float gain = infoGain(true_rows, false_rows);
 
-            float gain = infoGain(true_rows, false_rows);
-
-            if (gain > best_gain) {
-                best_gain = gain;
-                best_question = q;
-            }
+        if (gain > best_gain) {
+            best_gain = gain;
+            best_question = q;
         }
     }
 
