@@ -118,9 +118,10 @@ std::unique_ptr<Node> DecisionTree::build(const std::vector<Sample>& samples, in
     std::vector<std::string> labels;
     for (const auto& s : samples) labels.push_back(s.label);
 
-    bool should_stop = gain == 0 || samples.size() <= min_leaf_size_;
+    bool should_stop = samples.size() <= leaf_size_threshold_
+                       && current_depth >= min_depth_;
 
-    if (should_stop && current_depth >= min_depth_) {
+    if (should_stop) {
         return std::make_unique<LeafNode>(labels);
     }
 
@@ -139,7 +140,7 @@ std::unique_ptr<Node> DecisionTree::build(const std::vector<Sample>& samples, in
 
 
 void DecisionTree::setMinLeafSize(int size) {
-    min_leaf_size_ = size;
+    leaf_size_threshold_ = size;
 }
 
 

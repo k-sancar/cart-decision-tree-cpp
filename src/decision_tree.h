@@ -32,7 +32,7 @@ private:
     std::ofstream log_file_;
 
     std::unique_ptr<Node> build(const std::vector<Sample>& samples, int current_depth = 0);
-    int min_leaf_size_ = 5;
+    int leaf_size_threshold_ = 5;
 
     float gini(const std::vector<Sample>& samples) const;
     float infoGain(const std::vector<Sample>& left, const std::vector<Sample>& right, const std::vector<Sample>& parent) const;
